@@ -1,0 +1,209 @@
+/* 1. THE TOP TOTAL (Mirroring Addition Font Style) */
+
+.visual__total-text {
+  font-family: cursive;
+  font-size: 3rem;
+  color: #e07a5f;
+  font-weight: bold;
+  margin-bottom: 0.7rem;
+  text-align: center;
+}
+
+/* 2. THE BRACKET LINE */
+.visual__line {
+  color: #e07a5f;
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-left: 3px solid #e07a5f;
+  border-right: 3px solid #e07a5f;
+  border-top: 3px solid #e07a5f;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* 3. THE BARS */
+.visual__bars {
+  display: flex;
+  width: 100%;
+  height: 80px; // Taller for the chunky input box
+  border-radius: 12px;
+  // overflow: hidden;
+  border: 3px solid #f2e9e4 !important;
+}
+
+.visual__segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // position: relative;
+
+  .visual__label {
+    color: white;
+    font-weight: 900;
+    font-size: 2.5rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.unknown-segment {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.25) 10px,
+    rgba(255, 255, 255, 0.25) 20px
+  ) !important;
+
+  .sub-input-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* 5. THE FLOATING CARD INPUT */
+.visual__input--sub {
+  width: 85%;
+  height: stretch;
+  background-color: white;
+  border: none !important;
+  outline: none;
+  appearance: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(224, 122, 95, 0.3);
+  font-family: cursive;
+  font-size: 2.5rem;
+  color: #e07a5f;
+
+  text-align: center;
+  // The breathing stays as is
+  animation: breathing 2s ease-out infinite normal;
+  transition: all 2s ease-in-out;
+
+  &:hover {
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgb(34, 34, 59);
+  }
+  &:focus {
+    outline: none;
+    animation: none;
+    transform: none;
+    border-radius: 10px;
+    color: #81b29a;
+    box-shadow: 0 4px 6px rgba(129, 178, 154, 0.281);
+  }
+  &::placeholder {
+    color: #e07a5f;
+    font-size: 4rem;
+    opacity: 1;
+  }
+  &:focus::placeholder {
+    color: transparent;
+    text-shadow: none;
+  }
+  &__success {
+    color: white !important;
+    box-shadow: none;
+    background-color: #46c388;
+    font-weight: bold;
+    // border: 3px solid rgb(240, 239, 239) !important;
+    animation: none;
+    box-shadow: 0 4px 6px rgba(129, 178, 154, 0.281);
+    padding: 0;
+    animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+  &__error {
+    box-shadow: none;
+    background-color: #c34646;
+    color: #ffffff !important;
+    padding: 0;
+    animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+}
+
+/* 6. FLOATING HINT ARROW */
+.visual__hint--sub {
+  position: absolute;
+  // top: 0px;
+  bottom: 82px;
+  right: -85px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  animation: bounceHint 1.5s infinite;
+  z-index: 10;
+  &.hint-fading-out {
+    animation: fadeOutUp 0.7s ease-out forwards;
+  }
+
+  &-text {
+    background-color: #e07a5f;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 5px 5px 0;
+      border-style: solid;
+      border-color: #e07a5f transparent transparent transparent;
+    }
+  }
+}
+
+/* --- KEYFRAMES --- */
+@keyframes breathing {
+  0%,
+  100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceHint {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -10px);
+  }
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}

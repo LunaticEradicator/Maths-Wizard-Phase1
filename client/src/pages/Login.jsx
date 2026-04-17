@@ -250,14 +250,14 @@ const Login = () => {
               className={`login__oauthControl ${googleEnabled ? "" : "login__oauthControl--disabled"}`}
               data-tooltip={oauthTooltip}
             >
-              <button
+              {/* <button
                 type="button"
                 className={`login__oauthBtn ${googleEnabled ? "" : "login__oauthBtn--disabled"}`}
                 onClick={handleGoogleSignIn}
                 disabled={!googleEnabled}
               >
                 {isLogin ? "Continue with Google" : "Sign up with Google"}
-              </button>
+              </button> */}
             </div>
 
             <p className="login__toggle" onClick={handleModeToggle}>

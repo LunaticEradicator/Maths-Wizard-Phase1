@@ -1,8 +1,13 @@
 const Concept = require("../models/Concept");
 
-const WINDOW_SIZE = 10;
-const MASTERY_MIN_ATTEMPTS = 5;
-const CHANGE_POINT_FALSE_POSITIVE_RATE = 0.0004;
+// const WINDOW_SIZE = 5;
+// const MASTERY_MIN_ATTEMPTS = 3;
+// const CHANGE_POINT_FALSE_POSITIVE_RATE = 0.0004;
+
+const WINDOW_SIZE = 3;
+const MASTERY_MIN_ATTEMPTS = 2;
+const CHANGE_POINT_FALSE_POSITIVE_RATE = 0.1;
+
 const BANDIT_PRIORS = Object.freeze({
   guessAlpha: 20,
   guessBeta: 160,
@@ -514,14 +519,34 @@ function chooseNextConceptId(user, frontier) {
   return bestConceptId;
 }
 
-function getQuestionForConcept(concept, masteryEntry) {
-  if (!concept?.questions?.length) {
-    return null;
-  }
+// 1. Update the selector function with a safety check
+function getQuestionForConcept(concept, masteryEntry, user) {
+  if (!concept?.questions?.length) return null;
 
-  const questionIndex =
-    masteryEntry.adaptiveState.timesPlayed % concept.questions.length;
-  return concept.questions[questionIndex];
+  const questions = concept.questions;
+  const length = questions.length;
+
+  // Use timesPlayed to move the pointer forward as they answer
+  const timesPlayed = masteryEntry.adaptiveState?.timesPlayed || 0;
+
+  // This ensures student1 starts at Index A, student2 starts at Index B
+  const saltSource = user?.username || user?._id?.toString() || "default";
+  const salt = saltSource
+    .split("")
+    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+
+  // 2. THE JUMP STEP: A prime number to ensure we visit every question
+  let step = 7;
+  if (length % step === 0) step = 11;
+
+  // 3. THE MATH: (Unique Start + (Progress * Jump)) % Total Questions
+  const index = (salt + timesPlayed * step) % length;
+
+  // console.log(
+  //   `>>> [MATHS WIZARD] User: ${user?.username} | Start Salt: ${salt} | Index: ${index}`,
+  // );
+
+  return questions[index];
 }
 
 function updateAdaptiveState(adaptiveState, isCorrect) {
@@ -588,7 +613,7 @@ async function getNextProblem(user) {
 
   return {
     concept,
-    question: getQuestionForConcept(concept, masteryEntry),
+    question: getQuestionForConcept(concept, masteryEntry, user),
   };
 }
 

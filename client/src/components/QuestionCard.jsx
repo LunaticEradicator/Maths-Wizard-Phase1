@@ -14,6 +14,7 @@ import "../sass/components/question_type/directInputQuestion.scss";
 import GhostPanel from "./GhostPanel.jsx";
 import ConceptualQuestion from "./Question_Type/ConceptualQuestion";
 import VisualBarModel from "./Question_Type/VisualBarModel";
+import VisualSubtractionBarModel from "./Question_Type/VisualBarModelSub.jsx";
 import MatchTheFollowing from "./Question_Type/MatchTheFollowing";
 import DirectInputQuestion from "./Question_Type/DirectInputQuestion";
 
@@ -85,16 +86,15 @@ const QuestionCard = ({ problem, onSubmit }) => {
     const shouldAnimate =
       problem.question.type === "visual" ||
       problem.question.type === "icons_items" ||
-      problem.question.type === "direct";
+      problem.question.type === "direct" ||
+      problem.question.type === "algebraic";
 
     if (shouldAnimate) {
       if (isCorrect) {
-        // setStreak((prev) => prev + 1); // 🔥 ADDED THIS
         playSuccessSound();
         setIsSuccess(true);
         setTimeout(() => onSubmit(userAnswer), 3000);
       } else {
-        // setStreak(0); // 🔥 ADDED THIS
         playErrorSound();
         setIsError(true);
         setTimeout(() => onSubmit(userAnswer), 2600);
@@ -177,7 +177,7 @@ const QuestionCard = ({ problem, onSubmit }) => {
           </div>
         )}
 
-        {questionType === "visual" && visualData && (
+        {/* {questionType === "visual" && visualData && (
           <VisualBarModel
             problem={problem}
             answer={answer}
@@ -187,7 +187,31 @@ const QuestionCard = ({ problem, onSubmit }) => {
             handleKeyDown={handleKeyDown}
             handleSubmit={handleSubmit}
           />
-        )}
+        )} */}
+        {/* DYNAMIC VISUAL ROUTING */}
+        {questionType === "visual" &&
+          visualData &&
+          (problem?.concept?.id === "visual_subtraction" ? (
+            <VisualSubtractionBarModel
+              problem={problem}
+              answer={answer}
+              setAnswer={setAnswer}
+              isSuccess={isSuccess}
+              isError={isError}
+              handleKeyDown={handleKeyDown}
+              handleSubmit={handleSubmit}
+            />
+          ) : (
+            <VisualBarModel
+              problem={problem}
+              answer={answer}
+              setAnswer={setAnswer}
+              isSuccess={isSuccess}
+              isError={isError}
+              handleKeyDown={handleKeyDown}
+              handleSubmit={handleSubmit}
+            />
+          ))}
 
         {isConceptual ? (
           <ConceptualQuestion
